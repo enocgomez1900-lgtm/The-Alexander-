@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bienvenidos</title>
+  <style>
+    :root{
+      --bg: #0b0f19;
+      --fg: #e6e6e6;
+      --muted:#9aa0aa;
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;}
+    body{
+      background: radial-gradient(1200px 800px at 10% 0%, #0b0f19 0%, #0d1224 60%, #0b0f19 100%);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      overflow-x: hidden;
+    }
+    .splash{
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+      z-index: 10; background: transparent;
+    }
+    .brand{
+      font-weight: 600;
+      font-size: clamp(2.2rem, 9vw, 6rem);
+      background: linear-gradient(180deg, #ffffff, #cfd8ff 40%, #93a7ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 2px 24px rgba(147,167,255,.25);
+      opacity: 0; transform: translateY(14px) scale(0.985);
+      animation: popFade 1.6s ease-out forwards, glowPulse 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes popFade {
+      40% { opacity: 1; transform: translateY(0) scale(1); }
+      100%{ opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes glowPulse {
+      0% {
+        text-shadow:
+          0 0 6px #93a7ff,
+          0 0 12px #93a7ff,
+          0 0 24px #93a7ff,
+          0 0 36px #93a7ff;
+      }
+      100% {
+        text-shadow:
+          0 0 10px #cfd8ff,
+          0 0 18px #cfd8ff,
+          0 0 36px #cfd8ff,
+          0 0 54px #cfd8ff;
+      }
+    }
+    main{
+      min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px;
+      opacity:0; transform: translateY(8px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .card{
+      width:min(900px, 95vw);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: clamp(16px, 4vw, 28px);
+    }
+    .card h1{ margin:0 0 8px; font-size: clamp(1.3rem, 2.8vw, 2rem); }
+    .card p{ color: var(--muted); line-height: 1.6; font-size: clamp(1rem, 2.2vw, 1.1rem); }
+    .hide{ opacity:0; pointer-events:none; transition: opacity .6s ease; }
+    .show{ opacity:1 !important; transform: translateY(0) !important; }
+
+    form {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    input[type="password"] {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--muted);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+    }
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #93a7ff;
+      background-color: rgba(147, 167, 255, 0.1);
+    }
+    button {
+      background: #93a7ff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #758ddf;
+    }
+    .message {
+      font-size: 1rem;
+      color: #ff6b6b;
+      min-height: 1.2em;
+    }
+    .message.valid {
+      color: #7efc87;
+    }
+  </style>
+</head>
+<body>
+  <section id="splash" class="splash">
+    <div class="brand">Bienvenidos</div>
+  </section>
+  <main id="content">
+    <article class="card">
+      <h1>Ministerio de Educación</h1>
+      <p><strong>Título del tema trabajado:</strong> Validación de contraseña con condiciones básicas: mínimo 8 caracteres, mayúscula, número</p>
+      <p><strong>Nombre de los integrantes del grupo:</strong> Enoc A. Gomez</p>
+      <p><strong>Grado y Sección:</strong> 10ºL, Tecnología</p>
+      <p><strong>Nombre de la Asignatura:</strong> Pensamiento Lógico y Algoritmo</p>
+      <p><strong>Nombre del Docente:</strong> Emmanuel Urriola</p>
+
+      <form id="passwordForm" novalidate>
+        <label for="passwordInput">Ingresa una contraseña para validar:</label>
+        <input type="password" id="passwordInput" placeholder="Contraseña" required />
+        <button type="submit">Validar</button>
+        <div id="message" class="message"></div>
+      </form>
+    </article>
+  </main>
+  <script>
+    const DURACION_SPLASH = 1800;
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('splash');
+      const content = document.getElementById('content');
+      setTimeout(() => {
+        splash.classList.add('hide');
+        content.classList.add('show');
+        setTimeout(()=>{ splash.style.display = 'none'; }, 650);
+      }, DURACION_SPLASH);
+    });
+
+    // Validación de contraseña
+    const form = document.getElementById('passwordForm');
+    const input = document.getElementById('passwordInput');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const pwd = input.value;
+
+      let errors = [];
+      if (pwd.length < 8) errors.push("Debe tener al menos 8 caracteres.");
+      if (!/[A-Z]/.test(pwd)) errors.push("Debe contener al menos una letra mayúscula.");
+      if (!/[0-9]/.test(pwd)) errors.push("Debe contener al menos un número.");
+
+      if (errors.length > 0) {
+        message.textContent = errors.join(' ');
+        message.classList.remove('valid');
+      } else {
+        message.textContent = "Contraseña válida ✔️";
+        message.classList.add('valid');
+      }
+    });
+  </script>
+</body>
+</html>
