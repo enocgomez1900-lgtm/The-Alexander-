@@ -1,0 +1,1 @@
+Para la creacion de el proyecto me guie de tutoriales para la creacion de seudocodigos de paginas web y con la ayuda de un IA lo Mejore ayudandome a elevar mi cracion y hacerla un link, tambien me ayude de github para subir el archivo
